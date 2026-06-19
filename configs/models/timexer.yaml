@@ -1,0 +1,64 @@
+model:
+  family: sequence
+  name: timexer
+  params:
+    # --- Sequence lengths (matches code-transformer) ---
+    seq_len: 12
+    label_len: 12
+    pred_len: 3          # horizon=3 -> 3 hours ahead
+
+    # --- TimeXer architecture ---
+    d_model: 64
+    d_ff: 128
+    n_heads: 4
+    e_layers: 2
+    patch_len: 12
+    factor: 1
+    embed: timeF
+    freq: h
+    dropout: 0.1
+    activation: gelu
+    use_norm: true
+
+    # --- Data settings ---
+    features: M
+    scale: true
+
+    # --- Training hyperparameters ---
+    epochs: 10
+    batch_size: 32
+    lr: 0.0001
+    weight_decay: 0.0
+    patience: 50
+    lradj: type1
+
+tuning:
+  enabled: false
+  backend: optuna
+  n_trials: 15
+  metric: rmse_mean
+  direction: minimize
+  random_seed: 42
+  # Use 1 fold during search for speed; best params are re-trained on all folds after.
+  n_folds: 1
+  verbose: true
+  pruner:
+    type: median
+    n_startup_trials: 3
+    n_warmup_steps: 2
+  search_space:
+    d_model: [32, 64]
+    d_ff: [64, 128]
+    n_heads: [4, 8]
+    e_layers: [1, 2]
+    dropout:
+      type: float
+      low: 0.0
+      high: 0.3
+    lr:
+      type: float
+      low: 0.00001
+      high: 0.001
+      log: true
+    batch_size: [16, 32]
+    epochs: [5, 10]

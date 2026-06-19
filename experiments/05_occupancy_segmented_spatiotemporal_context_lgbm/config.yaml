@@ -1,0 +1,15 @@
+experiment_id: "05_occupancy_segmented_spatiotemporal_context_lgbm"
+description: "Segmented TO-BE LGBM occupancy model with spatiotemporal context features."
+base_config: "configs/bases/to_be_occupancy_spatiotemporal_context.yaml"
+model_config: "configs/models/lgbm_segment_peak_profile_weighted.yaml"
+membership: "outputs/occupancy_segmentation_membership.csv"
+segment_column: "occ_cv_2x2"
+target: "occupancy_mean_rate"
+horizons: [1, 3, 6, 12, 24]
+sample_weight: "disabled"
+selection_metric: "mae_mean"
+outputs_root: "outputs/experiments/05_segmented_spatiotemporal_context_lgbm/occupancy_mean_rate"
+metrics_dir: "outputs/experiments/05_segmented_spatiotemporal_context_lgbm/metrics/occupancy_mean_rate"
+predictions_dir: "outputs/experiments/05_segmented_spatiotemporal_context_lgbm/predictions"
+diagnostics_dir: "outputs/experiments/05_segmented_spatiotemporal_context_lgbm/diagnostics/occupancy_mean_rate"
+tuning_trials: 10

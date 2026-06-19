@@ -1,0 +1,148 @@
+selected_feature_columns:
+  # Time
+  - "hour"
+  - "dayofweek"
+  - "month"
+  - "is_weekend"
+  - "hour_sin"
+  - "hour_cos"
+  - "dayofweek_sin"
+  - "dayofweek_cos"
+  - "month_sin"
+  - "month_cos"
+
+  # Station capacity and location
+  - "charge_count"
+  - "slow_count"
+  - "fast_count"
+  - "longitude"
+  - "latitude"
+  - "fast_ratio"
+  - "slow_ratio"
+  - "has_fast"
+
+  # Demand history
+  - "volume_lag_1"
+  - "volume_lag_2"
+  - "volume_lag_3"
+  - "volume_lag_4"
+  - "volume_lag_5"
+  - "volume_lag_6"
+  - "volume_lag_12"
+  - "volume_lag_24"
+  - "volume_rollmean_3"
+  - "volume_rollmean_6"
+  - "volume_rollmean_12"
+  - "volume_rollmean_24"
+  - "volume_diff_1"
+  - "volume_diff_24"
+  - "volume_ratio_24"
+  - "volume_rollstd_3"
+  - "volume_rollstd_6"
+  - "volume_rollstd_12"
+  - "volume_rollstd_24"
+  - "volume_rollmax_24"
+  - "volume_rollmin_24"
+
+  # Duration, occupancy, and availability
+  - "duration_lag_1"
+  - "duration_lag_3"
+  - "duration_lag_6"
+  - "duration_lag_24"
+  - "duration_rollmean_24"
+  - "occupancy_mean_rate_lag_1"
+  - "occupancy_mean_rate_lag_3"
+  - "occupancy_mean_rate_lag_6"
+  - "occupancy_mean_rate_lag_24"
+  - "occupancy_mean_rate_rollmean_24"
+  - "occupancy_rate_lag_1"
+  - "occupancy_rate_lag_3"
+  - "occupancy_rate_lag_6"
+  - "occupancy_rate_lag_24"
+  - "occupancy_rate_rollmean_24"
+  - "occupancy_count_lag_1"
+  - "occupancy_count_lag_3"
+  - "occupancy_count_lag_6"
+  - "occupancy_count_lag_24"
+  - "occupancy_count_rollmean_24"
+  - "occupancy_mean_rate_diff_1"
+  - "occupancy_rate_diff_1"
+  - "occupancy_count_diff_1"
+  - "occupancy_mean_rate_rollstd_24"
+  - "occupancy_rate_rollstd_24"
+  - "occupancy_count_rollstd_24"
+
+  # Price
+  - "e_price"
+  - "s_price"
+  - "e_price_lag_1"
+  - "e_price_lag_24"
+  - "e_price_rollmean_24"
+  - "s_price_lag_1"
+  - "s_price_lag_24"
+  - "s_price_rollmean_24"
+  - "price_gap"
+  - "e_price_diff_1"
+  - "s_price_diff_1"
+  - "price_gap_lag_1"
+  - "price_gap_rollmean_24"
+
+  # Weather
+  - "T"
+  - "P"
+  - "U"
+  - "RAIN"
+  - "Td"
+  - "T_lag_1"
+  - "T_lag_24"
+  - "T_rollmean_24"
+  - "U_lag_1"
+  - "U_lag_24"
+  - "U_rollmean_24"
+  - "RAIN_lag_1"
+  - "RAIN_lag_24"
+  - "RAIN_rollmean_6"
+  - "RAIN_rollmean_24"
+  - "is_rain"
+  - "rain_rollsum_6"
+  - "rain_rollsum_24"
+  - "rain_count_6"
+  - "rain_count_24"
+  - "dewpoint_gap"
+  - "humidity_rollmean_24"
+  - "pressure_rollmean_24"
+
+model:
+  family: tabular
+  name: xgb
+  params:
+    n_estimators: 500
+    learning_rate: 0.03
+    max_depth: 6
+    min_child_weight: 1.0
+    subsample: 0.9
+    colsample_bytree: 0.9
+    reg_alpha: 0.0
+    reg_lambda: 1.0
+    objective: reg:squarederror
+    tree_method: hist
+    random_state: 42
+    n_jobs: -1
+
+tuning:
+  enabled: true
+  method: random
+  n_trials: 2
+  metric: rmse_mean
+  direction: minimize
+  random_seed: 42
+  include_base_trial: true
+  search_space:
+    n_estimators: [300, 500, 700]
+    learning_rate: [0.01, 0.03, 0.05]
+    max_depth: [3, 5, 7]
+    min_child_weight: [1.0, 3.0, 5.0]
+    subsample: [0.8, 1.0]
+    colsample_bytree: [0.8, 1.0]
+    reg_alpha: [0.0, 0.01]
+    reg_lambda: [1.0, 2.0]

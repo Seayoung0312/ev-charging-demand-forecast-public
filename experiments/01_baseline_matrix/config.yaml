@@ -1,0 +1,23 @@
+experiment_id: 01_baseline_matrix
+description: Baseline matrix for AS_IS vs TO_BE and ARX/LGBM/XGB comparison.
+runner: scripts/training/run_baseline_matrix.py
+targets:
+  - volume
+  - occupancy_mean_rate
+horizons: [1, 3, 6, 12, 24]
+preprocessors:
+  - as_is
+  - to_be
+models:
+  - arx
+  - lgbm
+  - xgb
+version: v1
+output_roots:
+  - outputs/experiments/volume
+  - outputs/experiments/occupancy_mean_rate
+  - outputs/experiments/runs/baseline_matrix_v1
+diagnostics:
+  - volume_lgbm_quantile_diagnosis
+  - volume_arx_lgbm_bucket_comparison
+  - volume_preprocessing_effect

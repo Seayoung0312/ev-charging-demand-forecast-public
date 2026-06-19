@@ -1,0 +1,21 @@
+model:
+  family: tabular
+  name: ridge
+  params:
+    alpha: 1.0
+    fit_intercept: true
+    numeric_impute_strategy: median
+    random_state: 42
+
+tuning:
+  enabled: true
+  method: random
+  n_trials: 8
+  metric: rmse_mean
+  direction: minimize
+  random_seed: 42
+  include_base_trial: true
+  search_space:
+    alpha: [0.01, 0.1, 1.0, 10.0, 100.0]
+    fit_intercept: [true, false]
+    numeric_impute_strategy: [median, mean]

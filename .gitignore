@@ -1,0 +1,48 @@
+# Local environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS/editor noise
+.DS_Store
+.idea/
+.vscode/
+
+# Raw data, processed data, and generated artifacts
+/data/
+/outputs/
+/notebooks/
+/figures/
+/images/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.pdf
+*.ppt
+*.pptx
+*.key
+*.doc
+*.docx
+*.xls
+*.xlsx
+
+# Model/data artifacts that should not be committed from ad-hoc runs
+*.parquet
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# Generated reports: keep only the public README in git
+*.md
+!/README.md

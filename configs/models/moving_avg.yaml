@@ -1,0 +1,8 @@
+model:
+  family: tabular
+  name: moving_avg
+  params:
+    pred_col: volume_lag_3
+
+tuning:
+  enabled: false

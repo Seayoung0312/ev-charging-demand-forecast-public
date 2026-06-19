@@ -1,0 +1,9 @@
+experiment_id: "02_occupancy_weighted_lgbm"
+description: "Global TO-BE LGBM occupancy model with target-quantile sample weighting."
+base_config: "configs/bases/to_be_occupancy.yaml"
+model_config: "configs/models/lgbm_full_basic.yaml"
+target: "occupancy_mean_rate"
+horizons: [1, 3, 6, 12, 24]
+sample_weight: "target_quantile"
+selection_metric: "mae_mean"
+outputs_root: "outputs/experiments/02_peak_weighted_lgbm/models/occupancy_mean_rate"

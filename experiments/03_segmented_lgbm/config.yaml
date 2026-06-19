@@ -1,0 +1,12 @@
+experiment_id: 03_segmented_lgbm
+description: Segment-specific TO-BE LGBM volume models using demand_vol_2x2 membership.
+runner: scripts/training/run_segmented_lgbm.py
+target: volume
+preprocessor: to_be
+model: lgbm
+horizons: [1, 3, 6, 12, 24]
+version: segmented_v1
+membership: outputs/all_station_best_candidate_membership.csv
+segment_column: demand_vol_2x2
+canonical_output_root: outputs/experiments/03_segmented_lgbm
+segment_feature_store_root: data/experiments/feb2023_holdout/segments/demand_vol_2x2

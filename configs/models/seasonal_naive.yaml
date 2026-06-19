@@ -1,0 +1,22 @@
+selected_feature_columns:
+  - "volume_lag_12"
+  - "volume_lag_24"
+
+model:
+  family: tabular
+  name: seasonal_naive
+  params:
+    pred_col: volume_lag_24
+
+tuning:
+  enabled: true
+  method: grid
+  n_trials: 2
+  metric: rmse_mean
+  direction: minimize
+  random_seed: 42
+  include_base_trial: false
+  search_space:
+    pred_col:
+      - volume_lag_12
+      - volume_lag_24

@@ -1,0 +1,47 @@
+selected_feature_columns:
+  # Calendar
+  - "hour"
+  - "dayofweek"
+  - "is_weekend"
+  - "hour_sin"
+  - "hour_cos"
+  - "dayofweek_sin"
+  - "dayofweek_cos"
+
+  # Autoregressive occupancy history
+  - "occupancy_mean_rate_lag_1"
+  - "occupancy_mean_rate_lag_2"
+  - "occupancy_mean_rate_lag_3"
+  - "occupancy_mean_rate_lag_4"
+  - "occupancy_mean_rate_lag_5"
+  - "occupancy_mean_rate_lag_6"
+  - "occupancy_mean_rate_lag_12"
+  - "occupancy_mean_rate_lag_24"
+  - "occupancy_mean_rate_rollmean_3"
+  - "occupancy_mean_rate_rollmean_6"
+  - "occupancy_mean_rate_rollmean_12"
+  - "occupancy_mean_rate_rollmean_24"
+
+extra_feature_columns: []
+
+model:
+  family: tabular
+  name: ridge
+  params:
+    alpha: 1.0
+    fit_intercept: true
+    numeric_impute_strategy: median
+    random_state: 42
+
+tuning:
+  enabled: true
+  method: random
+  n_trials: 0
+  metric: mae_mean
+  direction: minimize
+  random_seed: 42
+  include_base_trial: true
+  search_space:
+    alpha: [0.01, 0.1, 1.0, 10.0, 100.0]
+    fit_intercept: [true, false]
+    numeric_impute_strategy: [median, mean]

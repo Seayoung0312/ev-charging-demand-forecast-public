@@ -1,0 +1,88 @@
+data_paths:
+  station_hourly_path: "./data/experiments/feb2023_holdout/train/to_be/station_hourly.parquet"
+  station_list_path: "./data/experiments/feb2023_holdout/train/to_be/station_list.csv"
+  weather_path: "./data/raw/weather/weather_central.csv"
+
+feature_store:
+  out_path: "./data/experiments/feb2023_holdout/train/to_be/feature_store_spatiotemporal_context.parquet"
+  source_path: "./data/experiments/feb2023_holdout/train/to_be/feature_store.parquet"
+
+time_col: "time"
+zone_col: "station_id"
+target_col: "occupancy_mean_rate"
+horizon: 3
+include_current_target: false
+drop_feature_na: false
+
+prediction_clip:
+  enabled: true
+  lower: 0.0
+  upper: 1.0
+
+forecast_weather:
+  enabled: true
+  max_lead_hours: 48
+
+output_layout:
+  horizon_first: true
+  horizon_prefix: "horizon"
+
+validation:
+  min_train_months: 2
+  n_folds: 3
+  fixed_index:
+    enabled: true
+    feature_store_path: "./data/experiments/feb2023_holdout/validation/to_be/feature_store_spatiotemporal_context.parquet"
+    label_station_hourly_path: ""
+    drop_feature_na: false
+
+artifacts:
+  collect_validation_predictions: true
+
+extra_feature_columns:
+  - "spatial_station_count_500m"
+  - "spatial_station_count_1000m"
+  - "spatial_station_count_3000m"
+  - "spatial_charger_count_500m"
+  - "spatial_charger_count_1000m"
+  - "spatial_charger_count_3000m"
+  - "spatial_fast_charger_count_500m"
+  - "spatial_fast_charger_count_1000m"
+  - "spatial_fast_charger_count_3000m"
+  - "spatial_nearest_station_km"
+  - "taz_total_volume_lag_1"
+  - "taz_total_volume_lag_3"
+  - "taz_total_volume_lag_6"
+  - "taz_total_volume_lag_12"
+  - "taz_total_volume_lag_24"
+  - "taz_total_volume_lag_48"
+  - "taz_total_volume_lag_72"
+  - "taz_total_volume_lag_168"
+  - "taz_total_volume_rollmean_3"
+  - "taz_total_volume_rollmean_6"
+  - "taz_total_volume_rollmean_12"
+  - "taz_total_volume_rollmean_24"
+  - "taz_total_volume_rollmean_48"
+  - "taz_total_volume_rollmean_72"
+  - "taz_total_volume_rollmean_168"
+  - "taz_total_volume_rollstd_3"
+  - "taz_total_volume_rollstd_6"
+  - "taz_total_volume_rollstd_12"
+  - "taz_total_volume_rollstd_24"
+  - "taz_total_volume_rollstd_48"
+  - "taz_total_volume_rollstd_72"
+  - "taz_total_volume_rollstd_168"
+  - "taz_total_volume_rollmax_3"
+  - "taz_total_volume_rollmax_6"
+  - "taz_total_volume_rollmax_12"
+  - "taz_total_volume_rollmax_24"
+  - "taz_total_volume_rollmax_48"
+  - "taz_total_volume_rollmax_72"
+  - "taz_total_volume_rollmax_168"
+  - "radius_500m_total_volume_lag_1"
+  - "radius_500m_total_volume_lag_24"
+  - "radius_1000m_total_volume_rollmean_24"
+  - "radius_3000m_total_volume_rollstd_168"
+  - "radius_1000m_volume_per_charger_lag_24"
+
+outputs_root: "./outputs/experiments/occupancy_mean_rate"

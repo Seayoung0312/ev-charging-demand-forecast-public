@@ -1,0 +1,34 @@
+selected_feature_columns:
+  - "volume_lag_1"
+  - "volume_lag_2"
+  - "volume_lag_3"
+  - "volume_lag_4"
+  - "volume_lag_5"
+  - "volume_lag_6"
+  - "volume_lag_12"
+  - "volume_lag_24"
+
+model:
+  family: tabular
+  name: naive
+  params:
+    pred_col: volume_lag_1
+
+tuning:
+  enabled: true
+  method: grid
+  n_trials: 8
+  metric: rmse_mean
+  direction: minimize
+  random_seed: 42
+  include_base_trial: false
+  search_space:
+    pred_col:
+      - volume_lag_1
+      - volume_lag_2
+      - volume_lag_3
+      - volume_lag_4
+      - volume_lag_5
+      - volume_lag_6
+      - volume_lag_12
+      - volume_lag_24

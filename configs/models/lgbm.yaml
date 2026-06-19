@@ -1,0 +1,24 @@
+model:
+  family: tabular
+  name: lgbm
+  params:
+    n_estimators: 700
+    learning_rate: 0.03
+    num_leaves: 63
+    random_state: 42
+
+tuning:
+  enabled: true
+  method: random
+  n_trials: 2
+  metric: rmse_mean
+  direction: minimize
+  random_seed: 42
+  include_base_trial: true
+  search_space:
+    n_estimators: [300, 500, 700, 1000]
+    learning_rate: [0.01, 0.03, 0.05, 0.1]
+    num_leaves: [31, 63, 127]
+    min_child_samples: [10, 20, 50]
+    subsample: [0.7, 0.9, 1.0]
+    colsample_bytree: [0.7, 0.9, 1.0]

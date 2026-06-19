@@ -1,0 +1,8 @@
+model:
+  family: sequence
+  name: dummy
+  params:
+    pred_col: volume_lag_1
+
+tuning:
+  enabled: false

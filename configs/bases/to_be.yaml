@@ -1,0 +1,47 @@
+data_paths:
+  station_hourly_path: "./data/experiments/feb2023_holdout/train/to_be/station_hourly.parquet"
+  station_list_path: "./data/experiments/feb2023_holdout/train/to_be/station_list.csv"
+  weather_path: "./data/raw/weather/weather_central.csv"
+
+feature_store:
+  out_path: "./data/experiments/feb2023_holdout/train/to_be/feature_store.parquet"
+  windows: [1, 2, 3, 4, 5, 6, 12, 24]
+
+time_col: "time"
+zone_col: "station_id"
+target_col: "volume"
+horizon: 3
+include_current_target: false
+drop_feature_na: false
+
+forecast_weather:
+  enabled: true
+  max_lead_hours: 48
+
+output_layout:
+  horizon_first: true
+  horizon_prefix: "horizon"
+
+validation:
+  min_train_months: 2
+  n_folds: 3
+  fixed_index:
+    enabled: true
+    feature_store_path: "./data/experiments/feb2023_holdout/validation/to_be/feature_store.parquet"
+    label_station_hourly_path: "./data/experiments/feb2023_holdout/validation/station_hourly.parquet"
+    drop_feature_na: false
+
+extra_feature_columns: []
+
+selected_feature_columns:
+  - "volume_lag_1"
+  - "volume_lag_3"
+  - "volume_lag_6"
+  - "volume_lag_12"
+  - "volume_lag_24"
+  - "volume_rollmean_3"
+  - "volume_rollmean_6"
+  - "volume_rollmean_12"
+  - "volume_rollmean_24"
+
+outputs_root: "./outputs/experiments/volume"

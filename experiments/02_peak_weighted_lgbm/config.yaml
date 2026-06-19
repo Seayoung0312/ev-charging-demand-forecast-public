@@ -1,0 +1,19 @@
+experiment_id: 02_peak_weighted_lgbm
+description: TO-BE LGBM with causal peak-memory features and fold-local target weighting.
+runner: scripts/training/run_experiment2_volume_tail.py
+target: volume
+preprocessor: to_be
+model: lgbm
+horizons: [1, 3, 6, 12, 24]
+version: peak_weighted_v1
+selection_metric: rmse_mean
+output_roots:
+  - outputs/experiments/volume/horizon*/to_be_lgbm_peak_weighted_v1
+  - outputs/experiments/runs/experiment2_volume_tail_peak_weighted_v1
+  - outputs/experiments/diagnostics/volume_experiment2_precheck
+  - outputs/experiments/diagnostics/volume_lgbm_peak_weighted_v1_quantile_diagnosis
+  - outputs/experiments/diagnostics/volume_lgbm_peak_weighted_v1_error_contribution
+  - outputs/experiments/diagnostics/volume_experiment2_comparison
+feature_stores:
+  train: data/experiments/feb2023_holdout/train/to_be/feature_store_peak_memory.parquet
+  validation: data/experiments/feb2023_holdout/validation/to_be/feature_store_peak_memory.parquet
